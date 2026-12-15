@@ -133,8 +133,7 @@
           "precios": {
             "dos": 195,
             "familia": 225
-          },
-          "minNoches": 3
+          }
         },
         {
           "id": "verano",
@@ -251,6 +250,7 @@
     "enviarPedido": "Pedir por WhatsApp",
     "estTitulo": "¿Cuándo venís al bosque?",
     "estHabitacion": "Cabaña",
-    "carritoVacio": "Tu bolsita está vacía. Sumá algo de la guirnalda."
+    "carritoVacio": "Tu bolsita está vacía. Sumá algo de la guirnalda.",
+    "estHorarios": "Llegada desde las {desde} hs · salida hasta las {salida} hs"
   }
 }

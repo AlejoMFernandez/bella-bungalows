@@ -38,7 +38,7 @@
   /* ---------- botón fijo Reservar y píldora del panel ---------- */
   const rf = $('#reservarFijo');
   let enHero = true, enFechas = false, enTienda = false;
-  const fijos = () => { rf.classList.toggle('ver', !enHero && !enFechas && !enTienda); html.classList.toggle('en-hero', enHero || enTienda); };
+  const fijos = () => { rf.classList.toggle('ver', !enHero && !enFechas && !enTienda); html.classList.toggle('en-hero', enHero || enTienda || enFechas); };
   new IntersectionObserver(es => { enHero = es[0].isIntersecting; fijos(); }, { threshold: .08 }).observe($('.hero'));
   new IntersectionObserver(es => { enFechas = es[0].isIntersecting; fijos(); }, { threshold: 0, rootMargin: '0px 0px -25% 0px' }).observe($('.tablero'));
   new IntersectionObserver(es => { enTienda = es[0].isIntersecting; fijos(); }, { threshold: 0, rootMargin: '0px 0px -10% 0px' }).observe($('#guirnalda'));
@@ -92,7 +92,7 @@
   const corta = d => `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}`;
   const usd = n => 'U$S ' + n.toLocaleString('es-UY');
   const grilla = $('#calGrilla'), desg = $('#cDesg'), pedir = $('#cPedir');
-  const minNoches = d => temporada(d) === 'fiestas' ? 3 : 2;
+  const minNoches = () => 2;
   let aviso = '';
   const tocar = d => {
     aviso = '';
@@ -100,7 +100,7 @@
     else if (choca(st.ll, d)) { st.ll = d; st.sa = null; }
     else {
       const n = Math.round((d - st.ll) / 864e5), min = minNoches(st.ll);
-      if (n < min) { aviso = `En esas fechas la estadía mínima es de ${min} noches.`; }
+      if (n < min) { aviso = `La estadía mínima es de ${min} noches.`; }
       else st.sa = d;
     }
     pintar();
@@ -216,7 +216,7 @@
     vPista.innerHTML = lista.map((f, k) => `<figure><img src="${f}" alt="${titulo}, foto ${k + 1}" decoding="async"></figure>`).join('');
     const vf = $('#visFechas'); vf.hidden = !hab; if (hab) vf.dataset.fechas = hab;
     scrollV = scrollY; document.body.style.cssText = `position:fixed;top:-${scrollV}px;left:0;right:0;overflow:hidden`;
-    visor.hidden = false; html.classList.add('popup-on'); $('#visAyuda').style.opacity = 1;
+    visor.hidden = false; html.classList.add('popup-on'); $('#visAyuda').style.opacity = 1; $('#visAyuda').textContent = matchMedia('(hover:hover)').matches ? 'Hacé clic en la foto para acercar' : 'Tocá la foto para acercar';
     requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; contV(); $('#visX').focus(); });
   }
   function abrirVisor(id, i) { const h = HABS.find(x => x.id === id); abrirFotos(h.nom, FOTOS[id], i, id); }
@@ -301,7 +301,7 @@
       for (let k = 0; k < pts.length - 1; k++) {
         const x0 = pts[k], x1 = pts[k + 1], cx = (x0 + x1) / 2, cy = y + sag * 2;
         dd += `M${x0.toFixed(1)} ${y} Q${cx.toFixed(1)} ${cy} ${x1.toFixed(1)} ${y} `;
-        for (const t of [.25, .5, .75]) { const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, by = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * cy + t * t * y; focos += `<circle class="foco" cx="${bx.toFixed(1)}" cy="${(by + 5).toFixed(1)}" r="5" style="animation-delay:-${((k * 3 + t * 4) % 2.6).toFixed(2)}s"/>`; }
+        for (const t of [.25, .5, .75]) { const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, by = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * cy + t * t * y; { const dl = ((k * 3 + t * 4) % 2.6).toFixed(2), cx2 = bx.toFixed(1), cy2 = (by + 7).toFixed(1); focos += `<circle class="foco-halo" cx="${cx2}" cy="${cy2}" r="13" style="animation-delay:-${dl}s"/><circle class="foco" cx="${cx2}" cy="${cy2}" r="7" style="animation-delay:-${dl}s"/>`; } }
       }
     });
     cable.innerHTML = `<path d="${dd}"/>${focos}`;
