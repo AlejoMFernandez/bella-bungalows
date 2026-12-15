@@ -1,0 +1,256 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+  "id": "bella-bungalows",
+  "nombre": "Bella Bungalows",
+  "pais": "UY",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "59891552211",
+  "instagram": "bellabungalows",
+  "prefijoPedido": "BB",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "marca": {
+    "logo": "img/logo-negro.png",
+    "logoPanel": "img/logo-blanco.png",
+    "logoClaro": "img/logo-blanco.png",
+    "favicon": "img/favicon.png",
+    "isotipo": "img/flores.webp",
+    "colores": {
+      "fondo": "#FBF8F1",
+      "superficie": "#FFFFFF",
+      "texto": "#1E3B33",
+      "primario": "#A3405F",
+      "acento": "#2F8F86",
+      "borde": "#D8E8E1"
+    },
+    "fuentes": {
+      "titulos": "'Fell', Georgia, serif",
+      "texto": "'Nunito', system-ui, sans-serif",
+      "googleFonts": "",
+      "css": "css/fuentes.css"
+    },
+    "estilo": {
+      "forma": "redondeada",
+      "sombra": "suave",
+      "borde": "1px",
+      "mayusculas": false
+    }
+  },
+  "modulos": {
+    "carta": true,
+    "cartaQR": false,
+    "carrito": true,
+    "reservas": false,
+    "estadias": true,
+    "admin": true
+  },
+  "horarios": {
+    "lun": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "mar": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "mie": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "jue": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "vie": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "sab": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ],
+    "dom": [
+      [
+        "08:00",
+        "22:00"
+      ]
+    ]
+  },
+  "pedidos": {
+    "salidas": [
+      "whatsapp"
+    ],
+    "tipos": [
+      "retiro",
+      "delivery"
+    ],
+    "envio": 0
+  },
+  "pagos": {},
+  "estadias": {
+    "habitaciones": [
+      {
+        "id": "dos",
+        "nombre": "Cabaña para 2",
+        "descripcion": "Monoambiente de 30 m², sommier queen y deck privado",
+        "capacidad": 2,
+        "foto": "img/hab/dos-mini.webp"
+      },
+      {
+        "id": "familia",
+        "nombre": "Cabaña familiar",
+        "descripcion": "Los mismos 30 m² y equipamiento, con sofá cama para un niño",
+        "capacidad": 3,
+        "foto": "img/hab/familia-mini.webp"
+      }
+    ],
+    "tarifas": {
+      "base": {
+        "dos": 140,
+        "familia": 165
+      },
+      "temporadas": [
+        {
+          "id": "fiestas",
+          "nombre": "Fiestas y enero",
+          "desde": "12-24",
+          "hasta": "01-20",
+          "precios": {
+            "dos": 195,
+            "familia": 225
+          },
+          "minNoches": 3
+        },
+        {
+          "id": "verano",
+          "nombre": "Verano",
+          "desde": "01-21",
+          "hasta": "03-05",
+          "precios": {
+            "dos": 165,
+            "familia": 190
+          }
+        }
+      ]
+    },
+    "sena": 0,
+    "minNoches": 2,
+    "maxNoches": 30,
+    "diasAdelante": 240,
+    "checkin": [
+      "15:00",
+      "22:00"
+    ],
+    "checkout": "10:00",
+    "demoOcupacion": true
+  },
+  "carta": {
+    "categorias": [
+      {
+        "id": "boutique",
+        "nombre": "La Boutique"
+      }
+    ],
+    "productos": [
+      {
+        "id": "conejita",
+        "categoria": "boutique",
+        "nombre": "Conejita de tela",
+        "descripcion": "Muñeco de apego cosido a mano en invierno, con vestido de lino.",
+        "precio": 42,
+        "foto": "img/prod/conejita.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "ratoncito",
+        "categoria": "boutique",
+        "nombre": "Ratoncito a rayas",
+        "descripcion": "De tela, con su casita de madera. Hecho a mano en la Boutique.",
+        "precio": 36,
+        "foto": "img/prod/ratoncito.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "ciervita",
+        "categoria": "boutique",
+        "nombre": "Ciervita de apego",
+        "descripcion": "La ciervita del bosque, con vestido rosa y su etiqueta.",
+        "precio": 42,
+        "foto": "img/prod/ciervita.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "taza-conejito",
+        "categoria": "boutique",
+        "nombre": "Taza conejito",
+        "descripcion": "Cerámica hecha a mano, con orejitas de conejo.",
+        "precio": 28,
+        "foto": "img/prod/taza-conejito.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "taza-osito",
+        "categoria": "boutique",
+        "nombre": "Taza osito",
+        "descripcion": "Pintada a mano: el osito que te dice hola en el desayuno.",
+        "precio": 24,
+        "foto": "img/prod/taza-osito.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "galletitas",
+        "categoria": "boutique",
+        "nombre": "Galletitas de osito",
+        "descripcion": "Las de la casa, selladas a mano y en bolsita para regalar.",
+        "precio": 9,
+        "foto": "img/prod/galletitas.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "tote",
+        "categoria": "boutique",
+        "nombre": "Tote bag de lino",
+        "descripcion": "Diseñada en la Boutique, para tu outfit de playa.",
+        "precio": 32,
+        "foto": "img/prod/tote.webp",
+        "etiquetas": []
+      },
+      {
+        "id": "spray",
+        "categoria": "boutique",
+        "nombre": "Home spray",
+        "descripcion": "El aroma de las cabañas, para llevar a casa.",
+        "precio": 18,
+        "foto": "img/prod/spray.webp",
+        "etiquetas": []
+      }
+    ]
+  },
+  "textos": {
+    "tuPedido": "Tu bolsita",
+    "verPedido": "Ver tu bolsita",
+    "retiro": "Lo retiro en mi estadía",
+    "delivery": "Envío a casa",
+    "direccion": "Dirección de envío",
+    "notaPedido": "¿Es para regalo? Contanos",
+    "enviarPedido": "Pedir por WhatsApp",
+    "estTitulo": "¿Cuándo venís al bosque?",
+    "estHabitacion": "Cabaña",
+    "carritoVacio": "Tu bolsita está vacía. Sumá algo de la guirnalda."
+  }
+}
