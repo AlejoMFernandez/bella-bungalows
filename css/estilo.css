@@ -99,10 +99,10 @@ svg{display:block}
 }
 
 /* ---------- intro y entradas (firma: colgar) ---------- */
-.intro{position:fixed;inset:0;z-index:100;background:var(--menta);display:none;place-items:center}
+.intro{position:fixed;inset:0;z-index:100;background:var(--cartel);display:none;place-items:center}
 .con-intro .intro{display:grid;animation:fuera 0s linear 5s forwards}
 @keyframes fuera{to{visibility:hidden;opacity:0}}
-.intro-flores{width:min(240px,54vw);opacity:0;transform:scale(.6) rotate(-8deg)}
+.intro-flores{width:min(380px,78vw);height:auto;opacity:0;transform:scale(.6) rotate(-8deg)}
 .intro.vamos .intro-flores{animation:florece .9s var(--colgar) forwards}
 @keyframes florece{to{opacity:1;transform:none}}
 .intro.sale{animation:sube .7s cubic-bezier(.7,0,.3,1) forwards}
